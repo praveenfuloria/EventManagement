@@ -1,0 +1,34 @@
+<header>
+  <div class="brand-wrap">
+    <div class="brand-ball" aria-hidden="true"></div>
+    <div>
+      <h1>{{ title }} Cup</h1>
+      <p class="subline">Tournament Control Center • {{ currentRoleLabel() }}</p>
+    </div>
+  </div>
+  <nav>
+    @if (!isAuthenticated()) {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    }
+
+    @if (isAuthenticated()) {
+      <a routerLink="/events" routerLinkActive="active">Events</a>
+
+      @if (isAttendee()) {
+        <a routerLink="/bookings" routerLinkActive="active">Attendee Duties</a>
+      }
+
+      @if (isOrganizer()) {
+        <a routerLink="/organizer/bookings" routerLinkActive="active">Organizer Duties</a>
+        <a routerLink="/admin/events/create" routerLinkActive="active">Publish Match Event</a>
+      }
+
+      <button type="button" (click)="logout()">Logout</button>
+    }
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

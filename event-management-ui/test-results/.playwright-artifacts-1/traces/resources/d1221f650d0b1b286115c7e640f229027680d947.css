@@ -1,0 +1,248 @@
+/* src/styles.css */
+:root {
+  --bg: #061a0f;
+  --bg-pitch-1: rgba(43, 128, 63, 0.32);
+  --bg-pitch-2: rgba(8, 60, 28, 0.72);
+  --surface: #0f2417;
+  --surface-elevated: #13311f;
+  --ink: #f5f8f2;
+  --muted: #b4c4b6;
+  --brand: #2ec45c;
+  --brand-hover: #23a44b;
+  --accent: #f7cf4d;
+  --line: rgba(180, 216, 185, 0.22);
+  --danger: #ff7a7a;
+  --success: #7effb4;
+  --shadow-soft: 0 16px 34px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+body {
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 18px,
+      rgba(255, 255, 255, 0) 18px,
+      rgba(255, 255, 255, 0) 58px),
+    radial-gradient(
+      circle at 12% 8%,
+      var(--bg-pitch-1),
+      transparent 38%),
+    radial-gradient(
+      circle at 92% 4%,
+      var(--bg-pitch-2),
+      transparent 35%),
+    var(--bg);
+  background-attachment: fixed;
+}
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  font-family:
+    "Arial Black",
+    "Trebuchet MS",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+p {
+  color: var(--muted);
+}
+a {
+  color: #a7f8c0;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+section,
+.card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(19, 49, 31, 0.95),
+      rgba(15, 36, 23, 0.95));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: riseIn 420ms ease-out both;
+}
+section:hover,
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.42);
+}
+section {
+  padding: 1.15rem;
+}
+.card {
+  margin: 2rem auto;
+  padding: 1.25rem;
+}
+form {
+  display: grid;
+  gap: 0.85rem;
+}
+label {
+  display: grid;
+  gap: 0.32rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(190, 224, 195, 0.24);
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  font: inherit;
+  color: #f3fff6;
+  background: rgba(8, 25, 14, 0.75);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(46, 196, 92, 0.25);
+}
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.62rem 0.88rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #04220f;
+  background:
+    linear-gradient(
+      90deg,
+      #f7cf4d,
+      #ffd86b);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+button:hover {
+  filter: brightness(1.05);
+}
+button:active {
+  transform: translateY(1px);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(9, 24, 14, 0.86);
+}
+thead {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(46, 196, 92, 0.2),
+      rgba(247, 207, 77, 0.25));
+}
+th,
+td {
+  padding: 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+tbody tr:hover {
+  background: rgba(46, 196, 92, 0.08);
+}
+tbody tr {
+  animation: fadeRow 280ms ease both;
+}
+tbody tr:nth-child(2) {
+  animation-delay: 40ms;
+}
+tbody tr:nth-child(3) {
+  animation-delay: 80ms;
+}
+tbody tr:nth-child(4) {
+  animation-delay: 120ms;
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+.info {
+  color: #c8f4ff;
+}
+.error {
+  color: var(--danger);
+}
+.success {
+  color: var(--success);
+}
+@media (max-width: 820px) {
+  section,
+  .card {
+    border-radius: 12px;
+    padding: 0.95rem;
+  }
+  th,
+  td {
+    padding: 0.48rem;
+    font-size: 0.92rem;
+  }
+}
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(247, 207, 77, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(247, 207, 77, 0);
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeRow {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* angular:styles/global:styles */
+/*# sourceMappingURL=styles.css.map */

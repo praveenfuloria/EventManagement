@@ -1,0 +1,49 @@
+<section class="card">
+  <div class="duty-banner">
+    <p class="eyebrow">Organizer Zone</p>
+    <h2>Publish Match Event</h2>
+    <p>Create and schedule tournament experiences for attendees.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Title
+      <input type="text" formControlName="title" />
+    </label>
+
+    <label>
+      Description
+      <textarea rows="3" formControlName="description"></textarea>
+    </label>
+
+    <label>
+      Start Date
+      <input type="datetime-local" formControlName="startDate" />
+    </label>
+
+    <label>
+      End Date
+      <input type="datetime-local" formControlName="endDate" />
+    </label>
+
+    <label>
+      Location
+      <input type="text" formControlName="location" />
+    </label>
+
+    <label>
+      Max Attendees
+      <input type="number" min="1" formControlName="maxAttendees" />
+    </label>
+
+    @if (message) {
+      <p class="success">{{ message }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="submitting">{{ submitting ? 'Creating...' : 'Create Event' }}</button>
+  </form>
+</section>

@@ -1,0 +1,34 @@
+<section class="card">
+	<h2>Sign In</h2>
+
+	@if (infoMessage) {
+		<p class="info">{{ infoMessage }}</p>
+	}
+
+	<form [formGroup]="form" (ngSubmit)="submit()">
+		<label>
+			Username or Email
+			<input type="text" formControlName="identifier" placeholder="Enter username or email" />
+		</label>
+
+		@if (form.controls.identifier.invalid && (form.controls.identifier.touched || form.controls.identifier.dirty)) {
+			<p class="error">Please enter a valid username or email.</p>
+		}
+
+		<label>
+			Password
+			<input type="password" formControlName="password" />
+		</label>
+
+		@if (errorMessage) {
+			<p class="error">{{ errorMessage }}</p>
+		}
+
+		<button type="submit" [disabled]="submitting">{{ submitting ? 'Signing in...' : 'Sign In' }}</button>
+	</form>
+
+	<p>
+		Need an account?
+		<a routerLink="/register">Create one</a>
+	</p>
+</section>

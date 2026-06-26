@@ -1,0 +1,119 @@
+<section class="organizer-dashboard">
+	<div class="duty-banner">
+		<p class="eyebrow">Organizer Command Desk</p>
+		<h2>Organizer Duties</h2>
+		<p>Moderate booking flow, adjust seats, and coordinate match-day attendance quality.</p>
+	</div>
+
+  <div class="intro-row">
+    <div>
+      <h3>Booking Operations</h3>
+      <p>Manage attendee bookings, edit seats, and mark bookings as postponed when schedules change.</p>
+    </div>
+    <button type="button" (click)="loadBookings()" [disabled]="loading()">
+      {{ loading() ? 'Refreshing...' : 'Refresh' }}
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <article>
+      <h3>{{ totalBookings() }}</h3>
+      <p>Total bookings</p>
+    </article>
+    <article>
+      <h3>{{ activeBookings() }}</h3>
+      <p>Active bookings</p>
+    </article>
+    <article>
+      <h3>{{ postponedBookings() }}</h3>
+      <p>Postponed</p>
+    </article>
+    <article>
+      <h3>{{ totalSeats() }}</h3>
+      <p>Total seats reserved</p>
+    </article>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading organizer bookings...</p>
+  } @else if (bookings().length === 0) {
+    <p>No attendee bookings found for your events yet.</p>
+  } @else {
+    <div class="layout-grid">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Attendee</th>
+              <th>Event</th>
+              <th>Status</th>
+              <th>Seats</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (booking of bookings(); track booking.id) {
+              <tr
+                [class.is-selected]="selectedBookingId() === booking.id"
+                (click)="selectBooking(booking)"
+                tabindex="0"
+                (keydown.enter)="selectBooking(booking)"
+                (keydown.space)="selectBooking(booking)"
+              >
+                <td>
+                  <strong>{{ booking.username }}</strong>
+                  <div class="attendee-email">{{ booking.userEmail }}</div>
+                </td>
+                <td>{{ booking.eventTitle }}</td>
+                <td><span class="status-pill">{{ booking.status }}</span></td>
+                <td>{{ booking.numberOfSeats }}</td>
+                <td>{{ booking.createdAt | date: 'mediumDate' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="editor-panel">
+        <h3>Edit Booking</h3>
+
+        @if (selectedBooking(); as selected) {
+          <p class="editor-meta">
+            Booking #{{ selected.id }} for {{ selected.username }} on {{ selected.eventTitle }}
+          </p>
+
+          <form [formGroup]="form" (ngSubmit)="saveChanges()">
+            <label>
+              Status
+              <select formControlName="status">
+                @for (status of statuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </label>
+
+            <label>
+              Seats
+              <input type="number" min="1" max="100" formControlName="numberOfSeats" />
+            </label>
+
+            <label>
+              Notes
+              <textarea rows="4" formControlName="notes" placeholder="Add or update organizer notes"></textarea>
+            </label>
+
+            <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save Changes' }}</button>
+          </form>
+        }
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,118 @@
+<section class="dashboard-card">
+	<div class="match-banner">
+		<div>
+			<p class="eyebrow">FIFA Season Experience</p>
+			<h2>Events Dashboard</h2>
+			<p>Discover upcoming events and manage your registrations with live availability.</p>
+		</div>
+		<div class="match-ball" aria-hidden="true"></div>
+	</div>
+
+	@if (isAttendee()) {
+		<div class="duty-strip attendee-duty" aria-label="Attendee duties">
+			<div>
+				<h3>Attendee Duties</h3>
+				<p>Book available events, track your seats, and monitor your booking status.</p>
+			</div>
+			<button type="button" class="quick-link" (click)="goToBookings()">Open My Bookings</button>
+		</div>
+	}
+
+	@if (isOrganizer()) {
+		<div class="duty-strip organizer-duty" aria-label="Organizer duties">
+			<div>
+				<h3>Organizer Duties</h3>
+				<p>Publish match events and manage attendee booking updates from your control desk.</p>
+			</div>
+			<div class="quick-actions">
+				<button type="button" class="quick-link" (click)="goToOrganizerBookings()">Manage Bookings</button>
+				<button type="button" class="quick-link" (click)="goToCreateEvent()">Create Event</button>
+			</div>
+		</div>
+	}
+
+	<div class="header-row">
+		<div>
+			<h3>Live Match Events</h3>
+			<p>Real-time event line-up and seat availability.</p>
+		</div>
+		<span class="stats-chip">{{ events.length }} events</span>
+	</div>
+
+	@if (errorMessage) {
+		<p class="error">{{ errorMessage }}</p>
+	}
+
+	@if (bookingMessage) {
+		<p class="info">{{ bookingMessage }}</p>
+	}
+
+	@if (eventActionMessage) {
+		<p class="info">{{ eventActionMessage }}</p>
+	}
+
+	@if (loading) {
+		<p>Loading events...</p>
+	} @else {
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Title</th>
+						<th>Dates</th>
+						<th>Location</th>
+						<th>Status</th>
+						<th>Seats</th>
+						<th>Action</th>
+						<th>Organizer Controls</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (event of events; track event.id) {
+						<tr>
+							<td>
+								<strong>{{ event.title }}</strong>
+							</td>
+							<td>{{ event.startDate | date: 'medium' }} - {{ event.endDate | date: 'medium' }}</td>
+							<td>{{ event.location || '-' }}</td>
+							<td><span class="status-pill">{{ event.status }}</span></td>
+							<td>{{ event.currentAttendees }} / {{ event.maxAttendees ?? 'unlimited' }}</td>
+							<td>
+								@if (canBook()) {
+									<button type="button" (click)="bookEvent(event.id)">Book</button>
+								} @else {
+									<span class="role-note">Organizer view</span>
+								}
+							</td>
+							<td>
+								@if (canManageEvent(event)) {
+									<div class="quick-actions">
+										@if (canEditSeats(event)) {
+											<input
+												type="number"
+												min="1"
+												[value]="seatDraftValue(event)"
+												(input)="updateSeatDraft(event.id, $any($event.target).value)"
+												[disabled]="isEventActionInProgress(event.id)"
+											/>
+											<button type="button" (click)="saveSeats(event)" [disabled]="isEventActionInProgress(event.id)">
+												Save Seats
+											</button>
+										}
+										@if (canCancelEvent(event)) {
+											<button type="button" (click)="cancelEvent(event)" [disabled]="isEventActionInProgress(event.id)">
+												Cancel Event
+											</button>
+										}
+									</div>
+								} @else {
+									<span class="role-note">Not your event</span>
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+</section>

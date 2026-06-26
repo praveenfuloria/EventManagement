@@ -1,0 +1,13 @@
+.card {
+  max-width: 460px;
+}
+
+.info {
+  margin: 0 0 0.55rem;
+  font-weight: 600;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.92rem;
+}

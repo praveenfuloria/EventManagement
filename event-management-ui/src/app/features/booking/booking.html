@@ -1,0 +1,72 @@
+<section class="booking-card">
+	<div class="duty-banner">
+		<div>
+			<p class="eyebrow">Attendee Zone</p>
+			<h2>My Match Bookings</h2>
+			<p>Track your confirmed seats, status updates, and participation timeline.</p>
+		</div>
+	</div>
+
+	<div class="header-row">
+		<div>
+			<h3>Booking Ledger</h3>
+			<p>All your event tickets in one board.</p>
+		</div>
+		<button type="button" (click)="loadBookings()" [disabled]="loading">{{ loading ? 'Refreshing...' : 'Refresh' }}</button>
+	</div>
+
+	@if (errorMessage) {
+		<p class="error">{{ errorMessage }}</p>
+	}
+
+	@if (actionMessage) {
+		<p class="success">{{ actionMessage }}</p>
+	}
+
+	@if (loading) {
+		<p>Loading bookings...</p>
+	} @else if (bookings.length === 0) {
+		<p>No bookings yet.</p>
+	} @else {
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th>Booking ID</th>
+						<th>Event</th>
+						<th>Status</th>
+						<th>Seats</th>
+						<th>Notes</th>
+						<th>Created</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (booking of bookings; track booking.id) {
+						<tr>
+							<td>{{ booking.id }}</td>
+							<td>{{ booking.eventTitle }}</td>
+							<td><span class="status-pill">{{ booking.status }}</span></td>
+							<td>{{ booking.numberOfSeats }}</td>
+							<td>{{ booking.notes || '-' }}</td>
+							<td>{{ booking.createdAt | date: 'medium' }}</td>
+							<td>
+								@if (canCancel(booking)) {
+									<button
+										type="button"
+										(click)="cancelBooking(booking)"
+										[disabled]="cancellingBookingId === booking.id"
+									>
+										{{ cancellingBookingId === booking.id ? 'Cancelling...' : 'Cancel Booking' }}
+									</button>
+								} @else {
+									<span class="role-note">Already cancelled</span>
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+</section>
